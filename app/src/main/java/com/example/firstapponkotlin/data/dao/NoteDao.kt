@@ -1,10 +1,6 @@
 package com.example.firstapponkotlin.data.dao
 
-import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Update
+import androidx.room.*
 import com.example.firstapponkotlin.data.entity.Note
 import kotlinx.coroutines.flow.Flow
 
@@ -19,8 +15,8 @@ interface NoteDao {
     @Delete
     suspend fun delete(note: Note)
 
-    @Query("SELECT * FROM notes ORDER BY timestamp DESC")
-    fun getAllNotes(): Flow<List<Note>>
+    @Query("SELECT * FROM notes WHERE userId = :userId ORDER BY timestamp DESC")
+    fun getNotesForUser(userId: Int): Flow<List<Note>>
 
     @Query("SELECT * FROM notes WHERE id = :id")
     suspend fun getNoteById(id: Int): Note?

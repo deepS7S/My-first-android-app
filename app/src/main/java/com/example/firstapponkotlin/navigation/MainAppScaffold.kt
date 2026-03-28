@@ -20,7 +20,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 
 
 @Composable
-fun MainAppScaffold(navController: NavHostController) {
+fun MainAppScaffold(
+    navController: NavHostController,
+    userId: Int,
+    isAdmin: Boolean
+) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
 
     val currentRoute = navBackStackEntry?.destination?.route
@@ -55,7 +59,7 @@ fun MainAppScaffold(navController: NavHostController) {
 
     Scaffold(
         bottomBar = {
-            if(shouldShowBottomNav) {
+            if (shouldShowBottomNav) {
                 BottomNavigationPanel(
                     selectedItem = selectedItem,
                     onItemSelected = {
@@ -113,7 +117,7 @@ fun MainAppScaffold(navController: NavHostController) {
                 .background(Color.White)
                 .padding(paddingValues)
         ) {
-            AppNavigation(navController)
+            AppNavigation(navController, userId, isAdmin)
         }
     }
 }

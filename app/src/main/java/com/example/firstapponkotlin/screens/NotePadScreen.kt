@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.firstapponkotlin.data.database.AppDatabase
 import com.example.firstapponkotlin.data.entity.Note
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -58,12 +59,12 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotePadScreen(
+    userId: Int,
     onBack: () -> Unit,
     viewModel: NotePadViewModel = viewModel(
         factory = NotePadViewModelFactory(
-            noteDao = com.example.firstapponkotlin.data.database.NoteDatabase.getDatabase(
-                LocalContext.current.applicationContext
-            ).noteDao()
+            noteDao = AppDatabase.getDatabase(LocalContext.current.applicationContext).noteDao(),
+            userId = userId
         )
     )
 ) {

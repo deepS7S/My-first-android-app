@@ -13,32 +13,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 
+
 @Composable
 fun GalleryScreen(
+    userId: Int,
     onBack: () -> Unit
 ) {
+    // пока заглушка, но можно добавить загрузку galleryItems из базы
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = "Вы в галерее!",
-            fontSize = 30.sp,
-            color = Color(0xFF3245B1)
-        )
-
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0x9E673AB7),
-                contentColor = Color.Black
-            )
-        ) {
-            Text(
-                "Вернуться назад!",
-                fontSize = 20.sp
-            )
+        Text("Вы в галерее! (пользователь $userId)", fontSize = 30.sp, color = Color(0xFF3245B1))
+        Button(onClick = onBack) {
+            Text("Вернуться назад!")
         }
     }
 }

@@ -5,12 +5,13 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.firstapponkotlin.data.dao.NoteDao
 
 class NotePadViewModelFactory(
-    private val noteDao: NoteDao
+    private val noteDao: NoteDao,
+    private val userId: Int
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(NotePadViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return NotePadViewModel(noteDao) as T
+            return NotePadViewModel(noteDao, userId) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

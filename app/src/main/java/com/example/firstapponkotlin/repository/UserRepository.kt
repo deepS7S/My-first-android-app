@@ -7,9 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 class UserRepository(private val userDao: UserDao) {
 
-
     val allUsers: Flow<List<User>> = userDao.getAllUsers()
-
 
     @WorkerThread
     suspend fun insertUser(user: User) {
@@ -29,8 +27,7 @@ class UserRepository(private val userDao: UserDao) {
     suspend fun getUserById(userId: Int): User? {
         return userDao.getUserById(userId)
     }
-
-    suspend fun getUserByEmail(email: String): User? {
-        return userDao.getUserByEmail(email)
+    suspend fun login(emailOrUsername: String, password: String): User? {
+        return userDao.loginByEmail(emailOrUsername, password) ?: userDao.loginByUsername(emailOrUsername, password)
     }
 }

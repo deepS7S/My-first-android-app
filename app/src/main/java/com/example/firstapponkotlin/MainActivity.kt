@@ -36,6 +36,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,19 +51,56 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
+import com.example.firstapponkotlin.data.database.DatabaseInitializer
+import com.example.firstapponkotlin.navigation.AppNavigation
 import com.example.firstapponkotlin.navigation.MainAppScaffold
+import com.example.firstapponkotlin.screens.LoginScreen
+import com.example.firstapponkotlin.screens.SplashScreen
 import com.example.firstapponkotlin.ui.theme.FirstAppOnKotlinTheme
+import kotlinx.coroutines.launch
 
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        lifecycleScope.launch {
+            DatabaseInitializer.init(applicationContext)
+        }
+
         setContent {
             FirstAppOnKotlinTheme {
+                var showSplash by remember { mutableStateOf(true) }
+                var isLoggedIn by remember { mutableStateOf(false) }
+                var currentUserId by remember { mutableStateOf<Int?>(null) }
+                var isAdmin by remember { mutableStateOf(false) }
+
+                if (showSplash) {
+                    SplashScreen(
+                        onNextNavigate = {
+                            showSplash = false
+                        }
+                    )
+                } else if (!isLoggedIn) {
+                    LoginScreen(
+                        navController = rememberNavController(),
+                        onLoginSuccess = { userId, admin ->
+                            currentUserId = userId
+                            isAdmin = admin
+                            isLoggedIn = true
+                        }
+                    )
+                } else {
                     val navController = rememberNavController()
-                    MainAppScaffold(navController)
+                    MainAppScaffold(
+                        navController = navController,
+                        userId = currentUserId ?: 0,
+                        isAdmin = isAdmin
+                    )
+                }
             }
         }
     }

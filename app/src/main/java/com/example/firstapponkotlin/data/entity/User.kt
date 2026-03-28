@@ -17,7 +17,13 @@ data class User(
 
     @ColumnInfo(name = "phone")
     val phone: String? = null,
-    @ColumnInfo(name = "email")
-    val email: String
 
+    @ColumnInfo(name = "email")
+    val email: String,
+
+    @ColumnInfo(name = "password")
+    val password: String = "",
+
+    @ColumnInfo(name = "is_admin")
+    val isAdmin: Boolean = false
 )

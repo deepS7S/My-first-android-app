@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface UserDao {
 
+
     @Insert
     suspend fun insertUser(user: User): Long
 
@@ -16,12 +17,18 @@ interface UserDao {
     @Delete
     suspend fun deleteUser(user: User)
 
-
     @Query("SELECT * FROM users WHERE id = :userId")
     suspend fun getUserById(userId: Int): User?
 
+    @Query("SELECT * FROM users WHERE email = :email AND password = :password")
+    suspend fun login(email: String, password: String): User?
+
     @Query("SELECT * FROM users WHERE email = :email")
     suspend fun getUserByEmail(email: String): User?
+
+    @Query("SELECT * FROM users ORDER BY id DESC")
+    fun getAllUsers(): Flow<List<User>>
+
 
     @Query("SELECT * FROM users WHERE full_name LIKE '%' || :searchQuery || '%' OR email LIKE '%' || :searchQuery || '%'")
     fun searchUsers(searchQuery: String): Flow<List<User>>
@@ -38,8 +45,13 @@ interface UserDao {
     suspend fun getAverageAge(): Double?
 
 
-    @Query("SELECT * FROM users ORDER BY id DESC")
-    fun getAllUsers(): Flow<List<User>>
+    @Query("SELECT COUNT(*) FROM users")
+    suspend fun getUsersCount(): Int
 
+    @Query("SELECT * FROM users WHERE email = :login AND password = :password")
+    suspend fun loginByEmail(login: String, password: String): User?
+
+    @Query("SELECT * FROM users WHERE full_name = :login AND password = :password")
+    suspend fun loginByUsername(login: String, password: String): User?
 
 }
